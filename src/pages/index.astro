@@ -1,0 +1,27 @@
+---
+// Página temporal para comprobar colores y tipografías; PR-05 la reemplaza por el hub.
+import '@fontsource/anton/400.css';
+import '@fontsource/archivo/400.css';
+import '@fontsource/archivo/700.css';
+import '../styles/global.css';
+const brands = [['usaboxing', 'USA Boxing'], ['tenax', 'Tenax']];
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>USA Boxing y Tenax</title>
+  </head>
+  <body>
+    <main class="grid min-h-svh md:grid-cols-2">
+      <h1 class="sr-only">USA Boxing y Tenax</h1>
+      {brands.map(([id, name]) => (
+        <section data-brand={id} class="grid place-content-center gap-4 p-8 text-center">
+          <h2 class="font-display text-6xl uppercase">{name}</h2>
+          <p class="bg-accent px-4 py-2 font-bold text-on-accent">Acento</p>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>
