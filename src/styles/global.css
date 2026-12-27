@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+/* Colores de las demos aprobadas (docs/SPEC.md) */
+@theme {
+  --color-ink: #0b0a09;
+  --color-surface: #171513;
+  --color-bone: #f2ede4;
+  --color-mute: #a8a096;
+  --color-paper: #ebe4d4;
+  --color-ring: #c8102e;
+  --color-flag: #0b8a4b;
+  --color-iron: #d9a441;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+}
+
+/* data-brand cambia el acento; los componentes usan bg-accent y text-on-accent */
+@theme inline {
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+[data-brand='usaboxing'] { --accent: var(--color-ring); --on-accent: var(--color-bone); }
+[data-brand='tenax'] { --accent: var(--color-iron); --on-accent: var(--color-ink); }
+
+body { @apply bg-ink text-bone font-body; }
